@@ -17,7 +17,6 @@ class _CubeDemoState extends State<CubeDemo> {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'ThreeJS Demo - Cube',
-      theme: ThemeData.dark(),
       debugShowCheckedModeBanner: false,
       home: HomePage(),
     );

@@ -22,10 +22,17 @@ class _HomePageState extends State<HomePage> {
     );
     threeJS.camera.position.z = 5;
 
-    var geometry = three.BoxGeometry(1, 1, 1);
-    var material = three.MeshBasicMaterial({
+    threeJS.scene.add(three.AmbientLight(0xffffff, 0.5));
+
+    var sun = three.DirectionalLight(0xffffff, 1);
+    sun.position.setValues(5.0, 5.0, 5.0);
+    threeJS.scene.add(sun);
+
+    var geometry = three.BoxGeometry(2, 2, 2);
+    var material = three.MeshStandardMaterial({
       three.MaterialProperty.color: 0x00ff00,
-      three.MaterialProperty.metalness: 1,
+      three.MaterialProperty.roughness: 0.2,
+      three.MaterialProperty.metalness: 0.8,
     });
     cube = three.Mesh(geometry, material);
 
@@ -33,7 +40,7 @@ class _HomePageState extends State<HomePage> {
 
     threeJS.addAnimationEvent((dt) {
       cube.rotation.x += 0.01;
-      //cube.rotation.y += 0.01;
+      cube.rotation.y += 0.01;
     });
   }
 
@@ -57,6 +64,7 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.black,
       body: Center(
         child: SizedBox(width: 300, height: 300, child: threeJS.build()),
       ),
