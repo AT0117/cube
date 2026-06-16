@@ -1,0 +1,65 @@
+import 'package:flutter/material.dart';
+import 'package:three_js/three_js.dart' as three;
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  late three.ThreeJS threeJS;
+  late three.Mesh cube;
+
+  Future<void> setup3d() async {
+    threeJS.scene = three.Scene();
+    threeJS.camera = three.PerspectiveCamera(
+      75,
+      threeJS.width / threeJS.height,
+      0.1,
+      1000,
+    );
+    threeJS.camera.position.z = 5;
+
+    var geometry = three.BoxGeometry(1, 1, 1);
+    var material = three.MeshBasicMaterial({
+      three.MaterialProperty.color: 0x00ff00,
+      three.MaterialProperty.metalness: 1,
+    });
+    cube = three.Mesh(geometry, material);
+
+    threeJS.scene.add(cube);
+
+    threeJS.addAnimationEvent((dt) {
+      cube.rotation.x += 0.01;
+      //cube.rotation.y += 0.01;
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    threeJS = three.ThreeJS(
+      onSetupComplete: () {
+        setState(() {});
+      },
+      setup: setup3d,
+    );
+  }
+
+  @override
+  void dispose() {
+    threeJS.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: SizedBox(width: 300, height: 300, child: threeJS.build()),
+      ),
+    );
+  }
+}
