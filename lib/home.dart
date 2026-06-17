@@ -24,7 +24,7 @@ class _HomePageState extends State<HomePage> {
 
     threeJS.scene.add(three.AmbientLight(0xffffff, 0.5));
 
-    var sun = three.DirectionalLight(0xffffff, 1);
+    var sun = three.DirectionalLight(0xffffff, 2.5);
     sun.position.setValues(5.0, 5.0, 5.0);
     threeJS.scene.add(sun);
 
